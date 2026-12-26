@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
-    <title>⚖️ Código x Balança · Gestão de Setor</title>
-    <meta name="theme-color" content="#2563eb">
+    <title>⚖️ Código x Balança · Assaí Atacadista</title>
+    <meta name="theme-color" content="#034991">
     <style>
         :root{
-            --azul:#2563eb; --azul-escuro:#1e40af; --azul-claro:#eff6ff;
+            --azul:#034991; --azul-escuro:#023a73; --azul-claro:#e8f1f8;
+            --laranja:#E8592A; --laranja-escuro:#C94A20; --amarelo:#FBDE4A;
             --texto:#0f172a; --cinza:#475569; --borda:#e2e8f0;
             --fundo:#f1f5f9; --branco:#ffffff;
             --vermelho-bg:#fef2f2;
@@ -18,7 +19,7 @@
         html{scroll-behavior:smooth}
         body{
             font-family:'Segoe UI',Roboto,Arial,sans-serif;
-            background:linear-gradient(180deg,#dbeafe 0,#f1f5f9 180px,#f1f5f9 100%);
+            background:linear-gradient(180deg,#eaf2f9 0,#f7f5f0 180px,#f7f5f0 100%);
             background-attachment:fixed;
             padding:16px;color:var(--texto);line-height:1.5;
         }
@@ -220,17 +221,73 @@
             h1 { font-size: 1.2rem; }
             table { min-width: 500px; }
         }
+
+        /* ===== IDENTIDADE ASSAÍ ATACADISTA ===== */
+        .assai-topbar{
+            display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+            background:linear-gradient(90deg,var(--azul) 0,var(--azul-escuro) 100%);
+            color:#fff;border-radius:18px;padding:14px 18px;margin-bottom:16px;
+            box-shadow:0 10px 24px rgba(3,73,145,.28);position:relative;overflow:hidden;
+        }
+        .assai-topbar::after{
+            content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;
+            border-radius:50%;background:radial-gradient(circle,var(--amarelo) 0,rgba(251,222,74,.0) 70%);
+            opacity:.55;pointer-events:none;
+        }
+        .assai-sol{
+            width:44px;height:44px;border-radius:50%;flex:0 0 auto;
+            background:radial-gradient(circle at 35% 35%,#ffe98a 0,var(--amarelo) 45%,var(--laranja) 100%);
+            box-shadow:0 0 0 3px rgba(255,255,255,.25),0 6px 16px rgba(232,89,42,.5);
+        }
+        .assai-marca{display:flex;flex-direction:column;line-height:1}
+        .assai-logo{font-size:1.65rem;font-weight:900;letter-spacing:.14em;color:#fff}
+        .assai-desc{font-size:.68rem;font-weight:800;letter-spacing:.42em;color:var(--amarelo);margin-top:3px}
+        .assai-tag{
+            margin-left:auto;background:var(--laranja);color:#fff;font-weight:800;font-size:.78rem;
+            padding:7px 13px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase;
+            box-shadow:0 4px 12px rgba(232,89,42,.4);z-index:1;
+        }
+        .cabecalho-icone{background:linear-gradient(135deg,var(--laranja),var(--laranja-escuro));box-shadow:0 8px 20px rgba(232,89,42,.4)}
+        .card-dash{border-top-color:var(--laranja)}
+        .btn-acao:hover{border-color:var(--laranja);color:var(--laranja-escuro);background:#fdf0e9}
+        .filtros-top input:focus{border-color:var(--laranja);box-shadow:0 0 0 3px rgba(232,89,42,.18)}
+        .stats{background:#fdf0e9;color:var(--laranja-escuro)}
+        th{background:linear-gradient(135deg,var(--azul),var(--azul-escuro))}
+        .btn-qr{background:#fdf0e9;border-color:#f5c6ad;color:var(--laranja-escuro)}
+        .btn-qr:hover{background:#fbe3d3}
+        .card-item{border-left-color:var(--laranja)}
+        .pag-btn:hover{border-color:var(--laranja);color:var(--laranja-escuro)}
+        .pag-btn.ativo{background:var(--laranja);border-color:var(--laranja)}
+        .modal-conteudo button{background:var(--laranja)}
+        .modal-conteudo button:hover{background:var(--laranja-escuro)}
+        .carregando{color:var(--azul-escuro);background:var(--azul-claro);border-color:#bcd3e8}
+        .topo-data{color:var(--azul-escuro)}
+        @media (max-width:640px){
+            .assai-topbar{padding:11px 14px;border-radius:15px}
+            .assai-sol{width:36px;height:36px}
+            .assai-logo{font-size:1.35rem}
+            .assai-desc{font-size:.6rem}
+            .assai-tag{font-size:.7rem;padding:6px 11px}
+        }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
 <div class="container">
+    <div class="assai-topbar" role="banner">
+        <div class="assai-sol" aria-hidden="true"></div>
+        <div class="assai-marca">
+            <span class="assai-logo">ASSAÍ</span>
+            <span class="assai-desc">ATACADISTA</span>
+        </div>
+        <span class="assai-tag">Gestão de Setor</span>
+    </div>
     <header class="cabecalho">
         <div class="cabecalho-marca">
             <div class="cabecalho-icone" aria-hidden="true">⚖️</div>
             <div>
                 <h1>Código x Balança</h1>
-                <p class="cabecalho-sub">Gestão de Setor · código do produto e número da balança</p>
+                <p class="cabecalho-sub">Consulte o código do produto e o número da balança</p>
             </div>
         </div>
         <div class="topo-data" id="topoData">Carregando última atualização...</div>
@@ -261,7 +318,7 @@
     <div id="conteudoCodBalanca"></div>
     <div id="paginacaoCodBalanca" class="paginacao" style="display: none;"></div>
 
-    <footer>Gestão de Setor · dados carregados da planilha Google (aba CodBalanca)</footer>
+    <footer>Assaí Atacadista · Gestão de Setor — Código x Balança<br>Dados da planilha Google (aba CodBalanca)</footer>
 </div>
 
 <!-- Modal QR -->
